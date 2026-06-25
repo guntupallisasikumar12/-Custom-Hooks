@@ -1,0 +1,65 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #ede7e7;
+  margin: 0;
+}
+
+.container {
+  width: 700px;
+  margin: 30px auto;
+}
+
+form {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  box-sizing: border-box;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.error {
+  color: red;
+  margin: 5px 0;
+}
+
+.feedback-card {
+  background: white;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 8px;
+}
+
+.toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+}
+
+.toast {
+  color: white;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.success {
+  background: green;
+}
+
+.error {
+  background: red;
+  color: white;
+}

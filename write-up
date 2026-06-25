@@ -1,0 +1,126 @@
+1. What is a Custom Hook? Why must its name start with "use"?
+
+A Custom Hook is a JavaScript function that allows reusable React stateful logic across multiple components.
+
+Instead of repeating the same logic in Login, Register, Checkout, and Product forms, we can write it once and reuse it everywhere.
+
+React requires custom hooks to start with use because React's Hook Rules and ESLint plugin recognize hooks by names beginning with use.
+
+Example:
+
+useForm()
+useToast()
+useAuth()
+
+
+2. Paste your useForm Hook code. How does one hook handle validation for multiple different fields?
+
+export function useForm(initialValues, validate) {
+  const [values, setValues] = useState(initialValues)
+  const [errors, setErrors] = useState({})
+
+  function handleChange(e) {
+    const { name, value } = e.target
+
+    setValues(prev => ({
+      ...prev,
+      [name]: value
+    }))
+  }
+
+  function validateForm() {
+    const newErrors = validate(values)
+    setErrors(newErrors)
+
+    return Object.keys(newErrors).length === 0
+  }
+
+  function resetForm() {
+    setValues(initialValues)
+    setErrors({})
+  }
+
+  return {
+    values,
+    errors,
+    handleChange,
+    validateForm,
+    resetForm
+  }
+}
+How it handles different forms
+
+The hook accepts:
+
+initialValues
+validate
+
+as parameters.
+
+Example:
+
+useForm(
+  {
+    username: '',
+    password: ''
+  },
+  validateLogin
+)
+
+or
+
+useForm(
+  {
+    productName: '',
+    price: ''
+  },
+  validateProduct
+)
+
+Because the fields and validation function are passed dynamically, the same hook can work with any form.
+
+3. How does the toast disappear automatically after 3 seconds? Show the exact code.
+
+The toast is removed using setTimeout().
+
+setTimeout(() => {
+  setToasts(prev =>
+    prev.filter(
+      toast => toast.id !== id
+    )
+  )
+}, 3000)
+
+Explanation:
+
+3000 milliseconds = 3 seconds
+After 3 seconds the callback runs
+The toast with matching id is removed from state
+React re-renders and the toast disappears
+
+4. Why is a Toast Notification Better UX than alert()?
+
+alert()
+Blocks the entire application
+User must click OK
+Interrupts workflow
+Looks outdated
+Toast Notification
+Non-blocking
+Appears briefly
+Automatically disappears
+Modern UI pattern
+Better user experience
+
+Example:
+
+showToast(
+  'Feedback submitted!',
+  'success'
+)
+
+instead of:
+
+alert('Feedback submitted!')
+
+Toast notifications allow users to continue interacting with the application while still receiving important feedback.
